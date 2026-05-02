@@ -1,0 +1,64 @@
+#include<iostream>
+using namespace std;
+void merge(int arr[],int left,int mid,int right)
+{
+    int n1=mid-left+1;
+    int n2=right-mid;
+    int L[n1],R[n2];
+    for(int i=0;i<n1;i++)
+    {
+        L[i]=arr[left+i];
+    }
+    for(int i=0;i<n2;i++)
+    {
+        R[i]=arr[i+mid+1];
+    }
+    int i=0;j=0,k=left;
+    while(i<n1 && j<n2)
+    {
+        if(L[i]<R[j])
+        {
+            arr[k]=L[i];
+            i++;
+        }
+        else
+        {
+            arr[k]=R[j];
+            j++;
+        }
+        k++;
+
+    }
+    while(n1<i)
+    {
+        arr[k]=L[i];
+        i++;
+        k++;
+    }
+    while(n2<j)
+    {
+        arr[k]=R[j];
+        j++;
+        k++;
+    }
+
+}
+void mergesort(int arr[],int left,int right)
+{
+    if left>=right;
+    return;
+    int mid=left+(right-left)/2;
+    mergesort(arr,left,mid);
+    mergesort(arr,mid+1,right);
+    merge(arr,left,mid,right);
+}
+int main()
+{
+    int arr[]={12,43,2};
+    mergesort(arr,0,2);
+    for(int i=0;i<3;i++)
+    {
+        cout<<arr[i]<<endl;
+    }
+
+}
